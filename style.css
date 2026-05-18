@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --border: #2a2a2a;
+  --accent: #c8f135;
+  --accent-dim: #a3c922;
+  --text: #f0f0f0;
+  --text-muted: #666;
+  --danger: #ff4d4d;
+  --pending: #f5a623;
+  --done: #c8f135;
+  --radius: 6px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* ── Login ── */
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+}
+
+.login::before {
+  content: "TASK MANAGER";
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.login input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.login input:focus {
+  border-color: var(--accent);
+}
+
+.login input::placeholder {
+  color: var(--text-muted);
+}
+
+.submit {
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  color: #0f0f0f;
+  cursor: pointer;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 11px;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 4px;
+}
+
+.submit:hover {
+  background: var(--accent-dim);
+}
+
+.submit:active {
+  transform: scale(0.98);
+}
+
+/* ── Tasks ── */
+.tasks {
+  display: none;
+  width: 100%;
+  max-width: 900px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tasks h1 {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Table ── */
+.taskTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.taskTable thead tr {
+  background: #222;
+  border-bottom: 1px solid var(--border);
+}
+
+.taskTable th {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 400;
+}
+
+.taskTable td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text);
+}
+
+.taskTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.taskTable tbody tr:hover {
+  background: #1f1f1f;
+}
+
+/* status badge */
+.taskTable td:nth-child(4) {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+/* ── Inputs inside table ── */
+.taskTable input[type="text"],
+.taskTable select {
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 6px 10px;
+  outline: none;
+  width: 100%;
+}
+
+.taskTable select option {
+  background: var(--bg);
+}
+
+/* ── Buttons inside table ── */
+.taskTable button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  text-transform: uppercase;
+  transition: all 0.15s;
+}
+
+.taskTable button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* delete button distinct style */
+.taskTable td:nth-child(6) button:not([textContent="cancel"]):hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ── New task button ── */
+.createNewTaskButton {
+  margin-top: 1rem;
+  background: transparent;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 10px 20px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.createNewTaskButton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.createNewTaskButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* ── New task form row ── */
+.newTaskForm {
+  display: none;
+  background: #161616;
+}
+
+.newTaskForm td {
+  padding: 10px 14px;
+}

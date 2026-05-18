@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <title>task-manager</title>
+</head>
+<body>
+    <div class="login">
+        <input class="user" type="text" placeholder="Username">
+        <input class="pass" type="password" placeholder="password">
+        <button class="submit">login</button>
+    </div>
+    <div class="tasks">
+        <h1>Task List</h1>
+        <table class="taskTable">
+            <thead>
+                <tr>
+                    <th>Task no.</th>
+                    <th>Task name</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody class="taskList">
+                <!--insert rows of task between here-->
+                <tr class="newTaskForm">
+                    <td></td>
+                    <td><input class="titleInput" type="text" placeholder="Title"></td>
+                    <td><input class="descriptionInput" type="text" placeholder="Description"></td>
+                    <td></td>
+                    <td></td>
+                    <td><button class="submitNewTask">submit</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="createNewTaskButton">new task</button>
+    </div>
+</body>
+</html>
